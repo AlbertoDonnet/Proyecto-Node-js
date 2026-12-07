@@ -20,9 +20,7 @@ export const verifyToken = (req, res, next) => {
 
 export const isAdmin = (req, res, next) => {
   if (req.user?.rol !== "admin") {
-    return res
-      .status(403)
-      .json({ error: "Acceso denegado: se requiere rol de administrador" });
+    return res.status(403).json({ error: "Acceso denegado: se requiere rol de administrador" });
   }
   next();
 };
